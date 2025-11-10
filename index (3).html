@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ねこカフェ ふにふに</title>
+  <style>
+    /* フォント・リセット */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: #fff;
+      color: #333;
+      line-height: 1.6;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ヘッダー */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 120px 20px;
+      background: url('header-bg.jpg') center/cover no-repeat;
+      color: #fff;
+      opacity: 0;
+      transform: translateY(50px);
+      animation: fadeUp 1s ease-out forwards;
+      animation-delay: 0.3s;
+    }
+    header h1 {
+      font-size: 3rem;
+      margin: 0 0 20px;
+    }
+    header p {
+      font-size: 1.2rem;
+      margin: 0;
+    }
+    header .cta-btn {
+      display: inline-block;
+      margin-top: 40px;
+      padding: 14px 30px;
+      background: #ff6f61;
+      color: #fff;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      transition: transform 0.3s, background 0.3s;
+    }
+    header .cta-btn:hover {
+      background: #ff4b3e;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* セクション共通 */
+    section {
+      padding: 80px 20px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+    section p {
+      font-size: 1rem;
+      max-width: 800px;
+      margin: 0 auto 30px;
+    }
+
+    /* 画像＋テキストレイアウト */
+    .img-text {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+    .img-text .text {
+      flex: 1 1 300px;
+      text-align: left;
+    }
+    .img-text .img {
+      flex: 1 1 300px;
+    }
+
+    /* フッター */
+    footer {
+      background: #222;
+      color: #eee;
+      text-align: center;
+      padding: 60px 20px;
+      font-size: 0.9rem;
+    }
+
+    /* レスポンシブ */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+      .img-text {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ねこカフェ ふにふに</h1>
+    <p>猫と一緒にひとときを</p>
+    <a href="#about" class="cta-btn">詳しくはこちら</a>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="img-text">
+      <div class="img"><img src="cat-cafe1.jpg" alt="猫カフェの様子"></div>
+      <div class="text">
+        <p>ここでは、ふわふわの猫たちとゆったり過ごせる癒しの空間をご提供しています。</p>
+        <p>ドリンク片手に、お気に入りの猫ちゃんを膝にのせて穏やかな時間をお楽しみください。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <div class="img-text">
+      <div class="text">
+        <p>1. ゆったりソファ席でリラックス</p>
+        <p>2. 猫とのふれあい時間が自由</p>
+        <p>3. 手作りスイーツ＆ドリンク</p>
+      </div>
+      <div class="img"><img src="cat-cafe2.jpg" alt="猫とスイーツ"></div>
+    </div>
+  </section>
+
+  <section id="access">
+    <h2>アクセス</h2>
+    <p>〒000-0000 〇〇県〇〇市〇丁目〇番地<br>最寄り駅：〇〇駅 徒歩5分</p>
+    <div class="img"><img src="access-map.jpg" alt="アクセスマップ"></div>
+  </section>
+
+  <footer>
+    <p>© 2025 ねこカフェ ふにふに</p>
+    <p>〒000-0000 〇〇県〇〇市〇丁目〇番地 / TEL：000-000-0000</p>
+  </footer>
+
+  <script>
+    // スクロールでセクションを表示
+    const sections = document.querySelectorAll('section');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(sec => obs.observe(sec));
+  </script>
+</body>
+</html>
